@@ -15,7 +15,7 @@ services:
     # build:
     #   context: .
     #   dockerfile: Dockerfile
-    image: ghcr.io/clementsak3869/backend-demo:v1
+    image: ghcr.io/clementsak/backend-demo:v1
     container_name: backend-postgres-testing-app
     environment:
       DB_HOST: postgres-testing-db
