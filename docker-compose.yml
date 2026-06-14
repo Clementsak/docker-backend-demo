@@ -1,0 +1,37 @@
+services:
+  postgres-testing-db:
+    image: postgres:16
+    container_name: postgres-testing-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: app_db
+    volumes:
+      - postgres-testing-data:/var/lib/postgresql/data
+    networks:
+      - test-network
+
+  backend-postgres-testing-app:
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    image: ghcr.io/clementsak3869/backend-demo:v1
+    container_name: backend-postgres-testing-app
+    environment:
+      DB_HOST: postgres-testing-db
+      DB_PORT: 5432
+      DB_NAME: app_db
+      DB_USER: admin
+      DB_PASSWORD: admin
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres-testing-db
+    networks:
+      - test-network
+
+volumes:
+  postgres-testing-data:
+
+networks:
+  test-network:
